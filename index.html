@@ -1,10 +1,235 @@
-STEP A DONEcat
-STEP B DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP C DONEcat
-STEP D DONEcat
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f0f0f">
+<title>MyTube</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#0f0f0f;color:#f1f1f1;font-family:system-ui,-apple-system,sans-serif;overscroll-behavior-y:contain}
+body{padding-bottom:74px}body.has-mini{padding-bottom:138px}body.lock{overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#0f0f0f;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c1c1c}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:20px;letter-spacing:-.6px}
+.logo svg{width:30px;height:21px;display:block}
+.hdr-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{background:none;border:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.icon-btn:active{background:#272727}
+.icon-btn svg{width:23px;height:23px;fill:none;stroke:#f1f1f1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:5px;right:5px;background:#ff0033;color:#fff;font-size:9px;font-weight:700;padding:1px 4px;border-radius:8px}
+#searchBar{display:none;position:fixed;top:0;left:0;right:0;z-index:40;background:#0f0f0f;padding:8px 10px;align-items:center;gap:8px;border-bottom:1px solid #222}
+#searchBar.open{display:flex}
+#searchBar input{flex:1;background:#222;border:none;border-radius:20px;padding:9px 14px;color:#fff;font-size:14px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{background:#272727;color:#f1f1f1;border:none;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.active{background:#f1f1f1;color:#0f0f0f}
+.feed{display:grid;gap:18px;padding:2px 0 14px}
+.card{cursor:pointer}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#1a1a1a}
+.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.dur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.85);color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.2)}.prog i{display:block;height:100%;background:#ff0033}
+.meta{display:flex;align-items:flex-start;gap:10px;padding:10px 12px 2px}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+.m-text{flex:1;min-width:0}
+.title{font-size:15px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font-size:12px;color:#aaa;margin-top:3px}
+.card-btns{display:flex;gap:2px;flex-shrink:0}
+.cbtn{background:none;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;color:#ddd}.cbtn.on{color:#ff3355}
+.shorts-feed{height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}.shorts-feed::-webkit-scrollbar{display:none}
+.short-item{position:relative;height:100%;width:100%;scroll-snap-align:start;background:#000}
+.short-item video{width:100%;height:100%;object-fit:cover}
+.short-info{position:absolute;left:12px;right:68px;bottom:18px;text-shadow:0 1px 6px #000}
+.short-side{position:absolute;right:10px;bottom:24px;display:flex;flex-direction:column;gap:14px}
+.s-act{background:rgba(0,0,0,.55);border:none;width:44px;height:44px;border-radius:50%;font-size:18px}.s-act.on{background:#ff0033}
+.add-box{padding:16px 14px;display:grid;gap:12px}
+.add-box input{width:100%;background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:12px;color:#fff;font-size:14px;outline:none}
+.btn-main{background:#ff0033;color:#fff;border:none;border-radius:22px;padding:13px;font-size:15px;font-weight:700}
+.note{font-size:12px;color:#999;line-height:1.45}
+.profile-hdr{display:flex;align-items:center;gap:12px;padding:16px 14px 8px}
+.p-av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#ff0033,#ff7a00);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
+.you-tabs{display:flex;gap:8px;padding:8px 14px 10px}
+.empty{text-align:center;color:#888;padding:40px 20px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:#0f0f0f;border-top:1px solid #222;display:flex;align-items:center;z-index:30}
+nav button{flex:1;background:none;border:none;color:#aaa;font-size:10.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.active{color:#fff;font-weight:700}nav button.active .nav-home{fill:#fff}
+.plus-ring{width:38px;height:38px;border:1.8px solid #f1f1f1;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#playerShell{display:none}
+#playerShell.full{position:fixed;inset:0;background:#0f0f0f;z-index:60;display:flex;flex-direction:column;overflow-y:auto}
+#playerShell.wide{position:fixed;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);background:#000;z-index:100;display:flex;flex-direction:column;justify-content:center}
+@media (orientation:landscape){#playerShell.wide{top:0;left:0;width:100vw;height:100vh;height:100dvh;transform:none}}
+#playerShell.mini{position:fixed;left:6px;right:6px;bottom:64px;height:62px;background:#1f1f1f;border-radius:10px;border:1px solid #333;z-index:50;display:flex;align-items:center;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.p-hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:#0f0f0f}
+.p-hdr-btn{background:#222;border:none;border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;flex-shrink:0;overflow:hidden}
+#playerShell.wide .video-wrap{height:100%;aspect-ratio:auto}
+#playerShell.mini .video-wrap{width:110px;height:100%;aspect-ratio:auto}
+.video-wrap video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.video-wrap video.fill{object-fit:cover}
+.wide-bar{display:none;position:absolute;top:10px;left:10px;right:10px;justify-content:space-between;align-items:center;z-index:5;pointer-events:none}
+#playerShell.wide .wide-bar{display:flex}
+.w-btn{pointer-events:auto;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:700}
+.mini-meta{display:none;flex:1;min-width:0;padding:0 10px}
+#playerShell.mini .mini-meta{display:block}
+.mini-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-sub{font-size:11px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mini-ctrls{display:none;align-items:center;padding-right:6px}
+#playerShell.mini .mini-ctrls{display:flex}
+.m-btn{background:none;border:none;width:36px;height:36px;font-size:18px;border-radius:50%}
+.p-body{padding:12px}
+#playerShell.mini .p-hdr,#playerShell.mini .p-body,#playerShell.wide .p-hdr,#playerShell.wide .p-body{display:none}
+.ctrl-strip,.p-actions{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.ctrl-strip::-webkit-scrollbar,.p-actions::-webkit-scrollbar{display:none}
+.ctrl-strip{padding-bottom:10px}.p-actions{margin-top:12px}
+.ctrl-pill,.act{flex-shrink:0;background:#272727;border:none;border-radius:18px;padding:7px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ctrl-pill.on,.act.on{background:#ff0033;color:#fff}
+.p-title{font-size:17px;font-weight:700;line-height:1.3}.p-sub{font-size:12.5px;color:#aaa;margin-top:4px}
+.section-h{padding:14px 0 10px;font-size:14px;font-weight:700;border-top:1px solid #222;margin-top:14px}
+</style>
+</head>
+<body>
+<header id="mainHdr">
+  <div class="logo" onclick="goHome()"><svg viewBox="0 0 30 21"><rect width="30" height="21" rx="5.5" fill="#ff0033"/><polygon points="12,5.5 21,10.5 12,15.5" fill="#fff"/></svg>MyTube</div>
+  <div class="hdr-actions">
+    <button class="icon-btn" onclick="alert('कोई नया नोटिफ़िकेशन नहीं है!')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge">1</span></button>
+    <button class="icon-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></button>
+  </div>
+</header>
+<div id="searchBar">
+  <button class="icon-btn" onclick="closeSearch()"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+  <input id="searchInput" type="search" placeholder="MyTube पर खोजें...">
+</div>
+<div id="chips" class="chips"></div>
+<main id="content"></main>
+<div id="playerShell">
+  <div class="p-hdr">
+    <button class="p-hdr-btn" onclick="minimizePlayer()">⌄ होम (Mini)</button>
+    <div style="display:flex;gap:8px">
+      <button class="p-hdr-btn" onclick="toggleZoom()" id="zoomHdrBtn">↔ चौड़ा</button>
+      <button class="p-hdr-btn" onclick="toggleWide()">⛶ बड़ा</button>
+    </div>
+  </div>
+  <div class="video-wrap">
+    <video id="vid" controls playsinline></video>
+    <div class="wide-bar">
+      <button class="w-btn" onclick="toggleWide()">← छोटा करें</button>
+      <div style="display:flex;gap:8px">
+        <button class="w-btn" onclick="seekBy(-10)">-10s</button>
+        <button class="w-btn" onclick="seekBy(10)">+10s</button>
+        <button class="w-btn" onclick="toggleZoom()" id="zoomWideBtn">↔ Fit/Fill</button>
+      </div>
+    </div>
+  </div>
+  <div class="mini-meta" onclick="expandPlayer()"><div class="mini-title" id="miniTitle"></div><div class="mini-sub" id="miniSub"></div></div>
+  <div class="mini-ctrls"><button class="m-btn" id="miniPlayBtn" onclick="togglePlay()">⏸</button><button class="m-btn" onclick="closePlayer()">✕</button></div>
+  <div class="p-body">
+    <div class="ctrl-strip">
+      <button class="ctrl-pill" onclick="toggleWide()">⛶ फ़ुल स्क्रीन (बड़ा)</button>
+      <button class="ctrl-pill" id="zoomPill" onclick="toggleZoom()">↔ ज़ूम / चौड़ा</button>
+      <button class="ctrl-pill" onclick="seekBy(-10)">↺ -10s</button>
+      <button class="ctrl-pill" onclick="seekBy(10)">↻ +10s</button>
+      <button class="ctrl-pill" id="spdPill" onclick="cycleSpeed()">⚡ 1x</button>
+    </div>
+    <div id="pTitle" class="p-title"></div>
+    <div id="pSub" class="p-sub"></div>
+    <div class="p-actions">
+      <button class="act" id="likeBtn" onclick="toggleLike()">👍 Like</button>
+      <button class="act" id="saveBtn" onclick="toggleSave()">🔖 Save</button>
+      <button class="act" onclick="shareVid()">↗ Share</button>
+      <button class="act" onclick="minimizePlayer()">⌄ Mini-Player</button>
+    </div>
+    <div class="section-h">आगे देखें (Up Next)</div>
+    <div id="upNext" class="feed"></div>
+  </div>
+</div>
+<nav>
+  <button id="tab-home" class="active" onclick="setTab('home')"><svg class="nav-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>होम</button>
+  <button id="tab-shorts" onclick="setTab('shorts')"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>शॉर्ट्स</button>
+  <button id="tab-add" onclick="setTab('add')"><div class="plus-ring"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></button>
+  <button id="tab-you" onclick="setTab('you')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>आप</button>
+</nav>
+<script>
+const DEFAULT_VIDEOS=[
+  {id:"v1",title:"Sintel — Official Trailer (HD)",channel:"Open Cinema",views:"12 लाख",time:"2 दिन पहले",dur:"0:52",cat:"ट्रेंडिंग",bg:"linear-gradient(135deg,#8e2de2,#ff416c)",av:"#e91e63",url:"https://media.w3.org/2010/05/sintel/trailer.mp4",prog:35},
+  {id:"v2",title:"Big Buck Bunny — Short Film",channel:"Studio CC",views:"8.4 लाख",time:"1 हफ़्ते पहले",dur:"0:33",cat:"शॉर्ट फ़िल्म्स",bg:"linear-gradient(135deg,#11998e,#38ef7d)",av:"#00c853",url:"https://media.w3.org/2010/05/bunny/trailer.mp4",prog:60},
+  {id:"v3",title:"Blooming Flower — Nature Clip",channel:"Nature Vibes",views:"5.1 लाख",time:"3 दिन पहले",dur:"0:05",cat:"नेचर",bg:"linear-gradient(135deg,#f7971e,#ffd200)",av:"#ff9800",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",prog:0},
+  {id:"v4",title:"Friday Vibes — Short Clip",channel:"Daily Shorts",views:"2.9 लाख",time:"5 घंटे पहले",dur:"0:05",cat:"ट्रेंडिंग",bg:"linear-gradient(135deg,#2193b0,#6dd5ed)",av:"#03a9f4",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4",prog:15}
+];
+let customVideos=[],liked=[],saved=[],historyList=[];
+try{customVideos=JSON.parse(localStorage.getItem("mt_custom")||"[]");liked=JSON.parse(localStorage.getItem("mt_liked")||"[]");saved=JSON.parse(localStorage.getItem("mt_saved")||"[]");historyList=JSON.parse(localStorage.getItem("mt_hist")||"[]")}catch(e){}
+let sessionVideos=[],tab="home",cat="होम पेज",youSub="saved",current=null,playerMode="hidden",isFill=false,spdIdx=1;
+const speeds=[0.75,1,1.25,1.5,2],cats=["होम पेज","ट्रेंडिंग","शॉर्ट फ़िल्म्स","नेचर","कस्टम"];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const allVideos=()=>[...sessionVideos,...customVideos,...DEFAULT_VIDEOS];
+const persist=()=>{try{localStorage.setItem("mt_custom",JSON.stringify(customVideos));localStorage.setItem("mt_liked",JSON.stringify(liked));localStorage.setItem("mt_saved",JSON.stringify(saved));localStorage.setItem("mt_hist",JSON.stringify(historyList.slice(0,30)))}catch(e){}};
+const vid=document.getElementById("vid"),shell=document.getElementById("playerShell");
+vid.addEventListener("play",()=>document.getElementById("miniPlayBtn").textContent="⏸");
+vid.addEventListener("pause",()=>document.getElementById("miniPlayBtn").textContent="▶");
+function setPlayerMode(m){playerMode=m;shell.className=m==="hidden"?"":m;document.body.classList.toggle("has-mini",m==="mini");document.body.classList.toggle("lock",m==="full"||m==="wide");vid.controls=(m!=="mini")}
+function goHome(){if(playerMode==="full"||playerMode==="wide")setPlayerMode("mini");setTab("home");window.scrollTo({top:0,behavior:"smooth"})}
+function openSearch(){document.getElementById("searchBar").classList.add("open");document.getElementById("searchInput").focus()}
+function closeSearch(){document.getElementById("searchBar").classList.remove("open");document.getElementById("searchInput").value="";render()}
+function renderChips(){const el=document.getElementById("chips");el.style.display=tab==="home"?"flex":"none";el.innerHTML=cats.map(c=>'<button class="chip '+(cat===c?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join("")}
+function setCat(c){cat=c;render()}
+function setTab(t){tab=t;document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));document.getElementById("tab-"+t).classList.add("active");document.getElementById("mainHdr").style.display=t==="shorts"?"none":"flex";if(playerMode==="full"||playerMode==="wide")setPlayerMode("mini");render()}
+function cardHTML(v){
+  const init=esc((v.channel||"M")[0].toUpperCase()),isL=liked.includes(v.id),isS=saved.includes(v.id);
+  const srcPrev=v.url.startsWith("blob:")?v.url:v.url+"#t=1",progW=historyList.includes(v.id)?100:(v.prog||0);
+  return '<div class="card" onclick="openPlayer(\''+esc(v.id)+'\')"><div class="thumb" style="background:'+esc(v.bg)+'">'
+    +'<video src="'+esc(srcPrev)+'" preload="metadata" muted playsinline></video>'
+    +'<div class="dur">'+esc(v.dur||"HD")+'</div>'+(progW?'<div class="prog"><i style="width:'+progW+'%"></i></div>':'')+'</div>'
+    +'<div class="meta"><div class="avatar" style="background:'+esc(v.av)+'">'+init+'</div>'
+    +'<div class="m-text"><div class="title">'+esc(v.title)+'</div><div class="sub">'+esc(v.channel)+' • '+esc(v.views)+' व्यूज़ • '+esc(v.time)+'</div></div>'
+    +'<div class="card-btns" onclick="event.stopPropagation()">'
+    +'<button class="cbtn '+(isL?'on':'')+'" onclick="quickLike(\''+esc(v.id)+'\')">'+(isL?'♥':'♡')+'</button>'
+    +'<button class="cbtn '+(isS?'on':'')+'" onclick="quickSave(\''+esc(v.id)+'\')">'+(isS?'★':'☆')+'</button></div></div></div>';
+}
+function render(){
+  renderChips();const box=document.getElementById("content"),q=document.getElementById("searchInput").value.trim().toLowerCase();
+  if(tab==="add"){box.className="";box.innerHTML='<div class="add-box"><div style="font-size:19px;font-weight:700">अपना वीडियो जोड़ें</div><input id="aTitle" placeholder="वीडियो का टाइटल"><input id="aChan" placeholder="चैनल का नाम"><input id="aUrl" placeholder="Direct MP4 वीडियो लिंक"><div style="font-size:13px;color:#aaa;text-align:center">— या गैलरी से चुनें —</div><input id="aFile" type="file" accept="video/*"><button class="btn-main" onclick="addVideo()">MyTube पर जोड़ें</button><div class="note">टिप: MP4 लिंक हमेशा सेव रहेगा। गैलरी वाला वीडियो तुरंत चलेगा।</div></div>';return}
+  if(tab==="shorts"){box.className="";box.innerHTML='<div class="shorts-feed">'+allVideos().map(v=>'<div class="short-item" onclick="openPlayer(\''+esc(v.id)+'\')"><video src="'+esc(v.url)+'" muted loop autoplay playsinline></video><div class="short-info"><b>'+esc(v.title)+'</b><div style="font-size:13px;margin-top:4px">@'+esc(v.channel)+'</div></div><div class="short-side" onclick="event.stopPropagation()"><button class="s-act '+(liked.includes(v.id)?'on':'')+'" onclick="quickLike(\''+esc(v.id)+'\')">👍</button><button class="s-act '+(saved.includes(v.id)?'on':'')+'" onclick="quickSave(\''+esc(v.id)+'\')">🔖</button><button class="s-act" onclick="openPlayer(\''+esc(v.id)+'\')">⛶</button></div></div>').join("")+'</div>';return}
+  if(tab==="you"){
+    box.className="";let list=allVideos();
+    if(youSub==="saved")list=list.filter(v=>saved.includes(v.id));else if(youSub==="liked")list=list.filter(v=>liked.includes(v.id));else list=historyList.map(id=>allVideos().find(x=>x.id===id)).filter(Boolean);
+    box.innerHTML='<div class="profile-hdr"><div class="p-av">M</div><div><div style="font-size:18px;font-weight:800">मेरा MyTube</div><div style="font-size:12.5px;color:#aaa">Saved: '+saved.length+' • Liked: '+liked.length+'</div></div></div><div class="you-tabs"><button class="chip '+(youSub==='saved'?'active':'')+'" onclick="youSub=\'saved\';render()">सेव किए</button><button class="chip '+(youSub==='liked'?'active':'')+'" onclick="youSub=\'liked\';render()">पसंद किए</button><button class="chip '+(youSub==='hist'?'active':'')+'" onclick="youSub=\'hist\';render()">हिस्ट्री</button></div><div class="feed">'+(list.length?list.map(cardHTML).join(""):'<div class="empty">यहाँ अभी कोई वीडियो नहीं है।</div>')+'</div>';return
+  }
+  box.className="feed";let list=allVideos();
+  if(cat!=="होम पेज")list=list.filter(v=>v.cat===cat);
+  if(q)list=list.filter(v=>v.title.toLowerCase().includes(q)||v.channel.toLowerCase().includes(q));
+  box.innerHTML=list.length?list.map(cardHTML).join(""):'<div class="empty">कोई वीडियो नहीं मिला।</div>';
+}
+function addVideo(){
+  const title=document.getElementById("aTitle").value.trim(),channel=document.getElementById("aChan").value.trim()||"My Channel",url=document.getElementById("aUrl").value.trim(),file=document.getElementById("aFile").files[0];
+  if(!title){alert("कृपया टाइटल लिखें");return}if(!url&&!file){alert("MP4 लिंक डालें या वीडियो चुनें");return}
+  const v={id:"c"+Date.now(),title,channel,views:"1",time:"अभी",dur:"HD",cat:"कस्टम",bg:"linear-gradient(135deg,#ff416c,#ff4b2b)",av:"#ff0033",url:file?URL.createObjectURL(file):url,prog:0};
+  if(file)sessionVideos.unshift(v);else{customVideos.unshift(v);persist()}cat="होम पेज";setTab("home");openPlayer(v.id);
+}
+function openPlayer(id){
+  const v=allVideos().find(x=>x.id===id);if(!v)return;
+  document.querySelectorAll(".short-item video").forEach(sv=>sv.pause());
+  const same=current&&current.id===id;current=v;if(!same){vid.src=v.url;vid.playbackRate=speeds[spdIdx]}
+  document.getElementById("pTitle").textContent=v.title;document.getElementById("pSub").textContent=v.channel+" • "+v.views+" व्यूज़ • "+v.time;
+  document.getElementById("miniTitle").textContent=v.title;document.getElementById("miniSub").textContent=v.channel;
+  historyList=[id,...historyList.filter(x=>x!==id)];persist();updateButtons();
+  document.getElementById("upNext").innerHTML=allVideos().filter(x=>x.id!==id).map(cardHTML).join("");
+  setPlayerMode("full");vid.play().catch(()=>{});try{history.pushState({p:1},"")}catch(e){}
+}
+function minimizePlayer(){setPlayerMode("mini")}function expandPlayer(){setPlayerMode("full")}
+function closePlayer(){vid.pause();vid.src="";current=null;setPlayerMode("hidden")}
+function togglePlay(){if(vid.paused)vid.play().catch(()=>{});else vid.pause()}
+function seekBy(s){try{vid.currentTime=Math.max(0,(vid.currentTime||0)+s)}catch(e){}}
+function toggleZoom(){isFill=!isFill;vid.classList.toggle("fill",isFill);document.getElementById("zoomPill").classList.toggle("on",isFill);document.getElementById("zoomHdrBtn").textContent=isFill?"↔ Fit":"↔ चौड़ा";document.getElementById("zoomWideBtn").textContent=isFill?"↔ Fit":"↔ Fill"}
+function toggleWide(){setPlayerMode(playerMode==="wide"?"full":"wide")}
+function cycleSpeed(){spdIdx=(spdIdx+1)%speeds.length;vid.playbackRate=speeds[spdIdx];document.getElementById("spdPill").textContent="⚡ "+speeds[spdIdx]+"x"}
+function updateButtons(){if(!current)return;const lb=document.getElementById("likeBtn"),sb=document.getElementById("saveBtn"),isL=liked.includes(current.id),isS=saved.includes(current.id);lb.classList.toggle("on",isL);sb.classList.toggle("on",isS);lb.textContent=isL?"👍 Liked":"👍 Like";sb.textContent=isS?"🔖 Saved":"🔖 Save"}
+function quickLike(id){const i=liked.indexOf(id);if(i>-1)liked.splice(i,1);else liked.push(id);persist();updateButtons();render()}
+function quickSave(id){const i=saved.indexOf(id);if(i>-1)saved.splice(i,1);else saved.push(id);persist();updateButtons();render()}
+function toggleLike(){if(current)quickLike(current.id)}function toggleSave(){if(current)quickSave(current.id)}
+function shareVid(){if(!current)return;if(navigator.share)navigator.share({title:current.title,text:current.title,url:current.url}).catch(()=>{});else alert("Link: "+current.url)}
+window.addEventListener("popstate",()=>{if(playerMode==="wide")setPlayerMode("full");else if(playerMode==="full")setPlayerMode("mini")});
+document.getElementById("searchInput").addEventListener("input",render);render();
+</script>
+</body>
+</html>
