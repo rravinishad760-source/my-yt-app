@@ -39,6 +39,8 @@ jobs:
               s = s[:e] + add + s[e:]
           open(p, "w").write(s)
           PY
+          python3 -c "import PIL" 2>/dev/null || sudo apt-get install -y -qq python3-pil
+          python3 .github/make_icons.py
           npx cap sync android
       - name: Build Debug APK
         working-directory: android
