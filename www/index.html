@@ -87,6 +87,7 @@ nav button.active{color:#fff;font-weight:700}nav button.active .nav-home{fill:#f
 .ctrl-pill.on,.act.on{background:#ff0033;color:#fff}
 .p-title{font-size:17px;font-weight:700;line-height:1.3}.p-sub{font-size:12.5px;color:#aaa;margin-top:4px}
 .section-h{padding:14px 0 10px;font-size:14px;font-weight:700;border-top:1px solid #222;margin-top:14px}
+.auth-box{margin:12px 14px;padding:16px;background:#1a1a1a;border:1px solid #2e2e2e;border-radius:14px;display:grid;gap:10px}.auth-box input{width:100%;background:#111;border:1px solid #333;border-radius:10px;padding:11px 12px;color:#fff;font-size:14px;outline:none}.auth-tabs{display:flex;gap:8px}.auth-msg{font-size:12.5px;color:#ff6b6b;min-height:16px}.btn-out{background:#272727;color:#fff;border:none;border-radius:18px;padding:7px 14px;font-size:12.5px;font-weight:600;margin-left:auto}
 </style>
 </head>
 <body>
@@ -193,7 +194,7 @@ function render(){
   if(tab==="you"){
     box.className="";let list=allVideos();
     if(youSub==="saved")list=list.filter(v=>saved.includes(v.id));else if(youSub==="liked")list=list.filter(v=>liked.includes(v.id));else list=historyList.map(id=>allVideos().find(x=>x.id===id)).filter(Boolean);
-    box.innerHTML='<div class="profile-hdr"><div class="p-av">M</div><div><div style="font-size:18px;font-weight:800">मेरा MyTube</div><div style="font-size:12.5px;color:#aaa">Saved: '+saved.length+' • Liked: '+liked.length+'</div></div></div><div class="you-tabs"><button class="chip '+(youSub==='saved'?'active':'')+'" onclick="youSub=\'saved\';render()">सेव किए</button><button class="chip '+(youSub==='liked'?'active':'')+'" onclick="youSub=\'liked\';render()">पसंद किए</button><button class="chip '+(youSub==='hist'?'active':'')+'" onclick="youSub=\'hist\';render()">हिस्ट्री</button></div><div class="feed">'+(list.length?list.map(cardHTML).join(""):'<div class="empty">यहाँ अभी कोई वीडियो नहीं है।</div>')+'</div>';return
+    box.innerHTML=renderYouHTML(list);return
   }
   box.className="feed";let list=allVideos();
   if(cat!=="होम पेज")list=list.filter(v=>v.cat===cat);
@@ -230,6 +231,38 @@ function toggleLike(){if(current)quickLike(current.id)}function toggleSave(){if(
 function shareVid(){if(!current)return;if(navigator.share)navigator.share({title:current.title,text:current.title,url:current.url}).catch(()=>{});else alert("Link: "+current.url)}
 window.addEventListener("popstate",()=>{if(playerMode==="wide")setPlayerMode("full");else if(playerMode==="full")setPlayerMode("mini")});
 document.getElementById("searchInput").addEventListener("input",render);render();
+
+let authMode="login",mtUsers={},mtUser=null;
+try{mtUsers=JSON.parse(localStorage.getItem("mt_users")||"{}");mtUser=JSON.parse(localStorage.getItem("mt_user")||"null")}catch(e){}
+function hashPw(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h)^t.charCodeAt(i);return(h>>>0).toString(16)}
+function saveAuth(){try{localStorage.setItem("mt_users",JSON.stringify(mtUsers));localStorage.setItem("mt_user",JSON.stringify(mtUser))}catch(e){}}
+function setAuthMode(m){authMode=m;render()}
+function setAuthErr(t){const el=document.getElementById("authMsg");if(el)el.textContent=t}
+function doAuth(){
+  const em=document.getElementById("auEmail").value.trim().toLowerCase();
+  const pw=document.getElementById("auPass").value;
+  const nmEl=document.getElementById("auName");
+  const nm=nmEl?nmEl.value.trim():"";
+  if(!em||!em.includes("@"))return setAuthErr("Enter valid email");
+  if(pw.length<4)return setAuthErr("Password min 4 chars");
+  const ph=hashPw(pw);
+  if(authMode==="signup"){
+    if(!nm)return setAuthErr("Enter your name");
+    if(mtUsers[em])return setAuthErr("Email already exists. Login instead.");
+    mtUsers[em]={name:nm,email:em,ph};mtUser={name:nm,email:em};saveAuth();render();return
+  }
+  const u=mtUsers[em];
+  if(!u||u.ph!==ph)return setAuthErr("Wrong email or password");
+  mtUser={name:u.name,email:u.email};saveAuth();render()
+}
+function doLogout(){mtUser=null;saveAuth();render()}
+function renderYouHTML(list){
+  const av=mtUser?esc((mtUser.name||"U")[0].toUpperCase()):"M";
+  const top=mtUser
+    ?'<div class="profile-hdr"><div class="p-av">'+av+'</div><div style="min-width:0"><div style="font-size:17px;font-weight:800">'+esc(mtUser.name)+'</div><div style="font-size:12px;color:#aaa">'+esc(mtUser.email)+'</div><div style="font-size:11.5px;color:#888">Saved: '+saved.length+' | Liked: '+liked.length+'</div></div><button class="btn-out" onclick="doLogout()">Logout</button></div>'
+    :'<div class="auth-box"><div style="font-size:17px;font-weight:800">MyTube Account</div><div class="auth-tabs"><button class="chip '+(authMode==='login'?'active':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="chip '+(authMode==='signup'?'active':'')+'" onclick="setAuthMode(\'signup\')">Sign Up</button></div>'+(authMode==='signup'?'<input id="auName" placeholder="Your Name">':'')+'<input id="auEmail" type="email" placeholder="Email address"><input id="auPass" type="password" placeholder="Password (min 4)"><div id="authMsg" class="auth-msg"></div><button class="btn-main" onclick="doAuth()">'+(authMode==='signup'?'Create Account':'Login')+'</button><div class="note">Local Demo Login (saved on this phone only).</div></div>';
+  return top+'<div class="you-tabs"><button class="chip '+(youSub==='saved'?'active':'')+'" onclick="youSub=\'saved\';render()">Saved</button><button class="chip '+(youSub==='liked'?'active':'')+'" onclick="youSub=\'liked\';render()">Liked</button><button class="chip '+(youSub==='hist'?'active':'')+'" onclick="youSub=\'hist\';render()">History</button></div><div class="feed">'+(list.length?list.map(cardHTML).join(""):'<div class="empty">No videos here yet.</div>')+'</div>';
+}
 </script>
 </body>
 </html>
