@@ -88,6 +88,39 @@ nav button.active{color:#fff;font-weight:700}nav button.active .nav-home{fill:#f
 .p-title{font-size:17px;font-weight:700;line-height:1.3}.p-sub{font-size:12.5px;color:#aaa;margin-top:4px}
 .section-h{padding:14px 0 10px;font-size:14px;font-weight:700;border-top:1px solid #222;margin-top:14px}
 .auth-box{margin:12px 14px;padding:16px;background:#1a1a1a;border:1px solid #2e2e2e;border-radius:14px;display:grid;gap:10px}.auth-box input{width:100%;background:#111;border:1px solid #333;border-radius:10px;padding:11px 12px;color:#fff;font-size:14px;outline:none}.auth-tabs{display:flex;gap:8px}.auth-msg{font-size:12.5px;color:#ff6b6b;min-height:16px}.btn-out{background:#272727;color:#fff;border:none;border-radius:18px;padding:7px 14px;font-size:12.5px;font-weight:600;margin-left:auto}
+
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:46px!important;width:100%}
+.pw-eye{position:absolute;right:6px;background:none;border:none;width:36px;height:36px;border-radius:50%;font-size:17px;color:#ccc;display:flex;align-items:center;justify-content:center}
+.yt-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
+.acct-pill{background:#222;border:none;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:700}
+.yt-prof{display:flex;align-items:center;gap:14px;padding:12px 14px 10px}
+.yt-av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ff0844,#ff5a14);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;overflow:hidden;flex-shrink:0;border:2px solid #2e2e2e}
+.yt-av img,.nav-av img{width:100%;height:100%;object-fit:cover;display:block}
+.nav-av{width:24px;height:24px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#ff0033;color:#fff;font-size:11px;font-weight:800}
+.yt-btns{display:flex;gap:10px;padding:6px 14px 14px}
+.yt-btn-w{flex:1;background:#f1f1f1;color:#0f0f0f;border:none;border-radius:22px;padding:10px;font-size:13.5px;font-weight:700}
+.yt-btn-d{flex:1;background:#272727;color:#f1f1f1;border:none;border-radius:22px;padding:10px;font-size:13.5px;font-weight:700}
+.sec-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;font-size:16px;font-weight:800}
+.h-scroll{display:flex;gap:10px;overflow-x:auto;padding:0 14px 14px;scrollbar-width:none}.h-scroll::-webkit-scrollbar{display:none}
+.h-card{width:152px;flex-shrink:0}.h-thumb{width:152px;height:86px;border-radius:10px;overflow:hidden;background:#1d1d1d}
+.h-thumb video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.h-ttl{font-size:12px;font-weight:600;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-row{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.lib-box{width:80px;height:50px;border-radius:9px;background:#222;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.lib-box.white{background:#f1f1f1;color:#0f0f0f}
+.lib-meta b{display:block;font-size:14.5px}.lib-meta span{font-size:12px;color:#aaa}
+.sheet{position:fixed;inset:0;background:#0f0f0f;z-index:90;overflow-y:auto;padding:12px 14px 36px;display:none}.sheet.open{display:block}
+.sheet-hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #222;margin-bottom:14px}
+.set-group{background:#181818;border:1px solid #292929;border-radius:14px;padding:14px;display:grid;gap:10px;margin-bottom:14px}
+.set-group input,.set-group textarea{width:100%;background:#101010;border:1px solid #333;border-radius:10px;padding:11px 12px;color:#fff;font-size:14px;outline:none;font-family:inherit}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.chan-banner{height:105px;border-radius:14px;background:linear-gradient(135deg,#ff0844,#ff6a00,#2a0845);margin-bottom:12px}
+.cmt-box{margin-top:12px;padding:12px;background:#181818;border-radius:12px;border:1px solid #262626}
+.cmt-row{display:flex;gap:8px;margin-top:8px}.cmt-row input{flex:1;background:#101010;border:1px solid #333;border-radius:20px;padding:9px 13px;color:#fff;font-size:13px;outline:none}
+.cmt-item{padding:8px 0;border-top:1px solid #242424;font-size:13px}.cmt-item b{font-size:12px;color:#ddd}.cmt-item div{color:#ccc;margin-top:2px}
+.sub-btn{background:#f1f1f1;color:#0f0f0f;border:none;border-radius:20px;padding:7px 14px;font-size:12.5px;font-weight:800;margin-left:auto}.sub-btn.on{background:#272727;color:#fff}
+body.oled,body.oled header,body.oled nav,body.oled .sheet,body.oled #playerShell.full{background:#000!important}
 </style>
 </head>
 <body>
@@ -263,6 +296,170 @@ function renderYouHTML(list){
     :'<div class="auth-box"><div style="font-size:17px;font-weight:800">MyTube Account</div><div class="auth-tabs"><button class="chip '+(authMode==='login'?'active':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="chip '+(authMode==='signup'?'active':'')+'" onclick="setAuthMode(\'signup\')">Sign Up</button></div>'+(authMode==='signup'?'<input id="auName" placeholder="Your Name">':'')+'<input id="auEmail" type="email" placeholder="Email address"><input id="auPass" type="password" placeholder="Password (min 4)"><div id="authMsg" class="auth-msg"></div><button class="btn-main" onclick="doAuth()">'+(authMode==='signup'?'Create Account':'Login')+'</button><div class="note">Local Demo Login (saved on this phone only).</div></div>';
   return top+'<div class="you-tabs"><button class="chip '+(youSub==='saved'?'active':'')+'" onclick="youSub=\'saved\';render()">Saved</button><button class="chip '+(youSub==='liked'?'active':'')+'" onclick="youSub=\'liked\';render()">Liked</button><button class="chip '+(youSub==='hist'?'active':'')+'" onclick="youSub=\'hist\';render()">History</button></div><div class="feed">'+(list.length?list.map(cardHTML).join(""):'<div class="empty">No videos here yet.</div>')+'</div>';
 }
+
+let mtSubs=[],mtCmts={},mtCfg={oled:false};
+try{
+  mtSubs=JSON.parse(localStorage.getItem("mt_subs")||"[]");
+  mtCmts=JSON.parse(localStorage.getItem("mt_cmts")||"{}");
+  mtCfg=Object.assign(mtCfg,JSON.parse(localStorage.getItem("mt_cfg")||"{}"));
+}catch(e){}
+function saveV5(){
+  try{
+    localStorage.setItem("mt_subs",JSON.stringify(mtSubs));
+    localStorage.setItem("mt_cmts",JSON.stringify(mtCmts));
+    localStorage.setItem("mt_cfg",JSON.stringify(mtCfg));
+  }catch(e){}
+  document.body.classList.toggle("oled",!!mtCfg.oled);
+  syncNavAv();
+}
+function syncNavAv(){
+  const b=document.getElementById("tab-you");if(!b)return;
+  if(mtUser&&mtUser.avatar)b.innerHTML='<div class="nav-av"><img src="'+esc(mtUser.avatar)+'"></div>You';
+  else if(mtUser)b.innerHTML='<div class="nav-av">'+esc((mtUser.name||"U")[0].toUpperCase())+'</div>You';
+  else b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>You';
+}
+function togglePw(id,btn){
+  const el=document.getElementById(id);if(!el)return;
+  const show=el.type==="password";el.type=show?"text":"password";
+  btn.textContent=show?"\u{1F648}":"\u{1F441}";
+}
+function mtDoAuth(){
+  const em=document.getElementById("auEmail").value.trim().toLowerCase();
+  const pw=document.getElementById("auPass").value;
+  const nmEl=document.getElementById("auName");
+  const nm=nmEl?nmEl.value.trim():"";
+  if(!em||!em.includes("@"))return setAuthErr("Sahi email likhen");
+  if(pw.length<4)return setAuthErr("Password kam se kam 4 akshar ka ho");
+  const ph=hashPw(pw);
+  if(authMode==="signup"){
+    if(!nm)return setAuthErr("Apna naam likhen");
+    if(mtUsers[em])return setAuthErr("Yeh email pehle se hai, Login karein");
+    const handle="@"+nm.toLowerCase().replace(/[^a-z0-9]/g,"")+"1";
+    mtUsers[em]={name:nm,email:em,ph,handle,bio:"MyTube Creator",avatar:""};
+    mtUser=mtUsers[em];saveAuth();saveV5();render();return;
+  }
+  const u=mtUsers[em];
+  if(!u)return setAuthErr("Yeh email Sign Up nahi hai! Upar Sign Up dabayein");
+  if(u.ph!==ph)return setAuthErr("Password galat hai (Eye button se check karein)");
+  mtUser=u;saveAuth();saveV5();render();
+}
+function closeSheet(id){const el=document.getElementById(id);if(el)el.classList.remove("open")}
+function openSettings(){
+  let sh=document.getElementById("settingsSheet");
+  if(!sh){sh=document.createElement("div");sh.id="settingsSheet";sh.className="sheet";document.body.appendChild(sh)}
+  const u=mtUser||{name:"",email:"",handle:"@mytube",bio:"",avatar:""};
+  const accts=Object.values(mtUsers);
+  sh.innerHTML='<div class="sheet-hdr"><b style="font-size:18px">Settings & Channel</b><button class="chip" onclick="closeSheet(\'settingsSheet\')">Done</button></div>'
+    +(mtUser?'<div class="set-group"><b>Channel Logo & Details</b>'
+      +'<div style="display:flex;align-items:center;gap:12px"><div class="yt-av" id="stAv">'+(u.avatar?'<img src="'+esc(u.avatar)+'">':esc((u.name||"M")[0].toUpperCase()))+'</div>'
+      +'<div style="flex:1"><div style="font-size:12px;color:#aaa;margin-bottom:6px">Gallery se channel logo chunein:</div><input type="file" accept="image/*" onchange="pickLogo(this)"></div></div>'
+      +'<input id="stName" value="'+esc(u.name)+'" placeholder="Channel Name">'
+      +'<input id="stHandle" value="'+esc(u.handle||"@mytube")+'" placeholder="@handle">'
+      +'<textarea id="stBio" rows="2" placeholder="Channel description">'+esc(u.bio||"")+'</textarea>'
+      +'<button class="btn-main" onclick="saveProfile()">Save Channel</button>'
+      +'<div id="stMsg" class="note" style="color:#4caf50"></div></div>'
+      +'<div class="set-group"><b>Change Password</b>'
+      +'<div class="pw-wrap"><input id="stPw" type="password" placeholder="New password (min 4)"><button class="pw-eye" type="button" onclick="togglePw(\'stPw\',this)">\u{1F441}</button></div>'
+      +'<button class="yt-btn-d" onclick="changePw()">Update Password</button></div>':'')
+    +'<div class="set-group"><b>Switch Account ('+accts.length+')</b>'
+      +(accts.length?accts.map(a=>'<div class="set-row"><div><b>'+esc(a.name)+'</b><div style="font-size:11.5px;color:#aaa">'+esc(a.email)+'</div></div><button class="chip" onclick="switchAcct(\''+esc(a.email)+'\')">'+(mtUser&&mtUser.email===a.email?'Active':'Use')+'</button></div>').join(""):'<div class="note">No accounts yet. Use Sign Up.</div>')
+      +(mtUser?'<button class="yt-btn-d" onclick="closeSheet(\'settingsSheet\');doLogout();saveV5()">Sign Out</button>':'')
+    +'</div>'
+    +'<div class="set-group"><b>App Preferences</b>'
+      +'<div class="set-row"><span>Pure Black (OLED) Theme</span><input type="checkbox" style="width:auto" '+(mtCfg.oled?'checked':'')+' onchange="mtCfg.oled=this.checked;saveV5()"></div>'
+      +'<button class="yt-btn-d" onclick="historyList=[];persist();closeSheet(\'settingsSheet\');render()">Clear Watch History</button>'
+      +'<button class="yt-btn-d" style="color:#ff6b6b" onclick="if(confirm(\'Delete saved videos?\')){saved=[];liked=[];persist();render()}">Reset Saved & Liked</button>'
+    +'</div>';
+  sh.classList.add("open");
+}
+function pickLogo(inp){
+  const f=inp.files&&inp.files[0];if(!f||!mtUser)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas");c.width=256;c.height=256;
+      const mn=Math.min(img.width,img.height);
+      c.getContext("2d").drawImage(img,(img.width-mn)/2,(img.height-mn)/2,mn,mn,0,0,256,256);
+      mtUser.avatar=c.toDataURL("image/jpeg",0.82);
+      mtUsers[mtUser.email]=mtUser;saveAuth();saveV5();
+      const av=document.getElementById("stAv");if(av)av.innerHTML='<img src="'+mtUser.avatar+'">';
+      render();
+    };img.src=e.target.result;
+  };r.readAsDataURL(f);
+}
+function saveProfile(){
+  if(!mtUser)return;
+  const nm=document.getElementById("stName").value.trim();
+  const hd=document.getElementById("stHandle").value.trim()||"@mytube";
+  const bio=document.getElementById("stBio").value.trim();
+  if(nm)mtUser.name=nm;mtUser.handle=hd.startsWith("@")?hd:"@"+hd;mtUser.bio=bio;
+  mtUsers[mtUser.email]=mtUser;saveAuth();saveV5();render();
+  const m=document.getElementById("stMsg");if(m)m.textContent="Saved!";
+}
+function changePw(){
+  if(!mtUser)return;const pw=document.getElementById("stPw").value;
+  if(pw.length<4){alert("Min 4 characters");return}
+  mtUser.ph=hashPw(pw);mtUsers[mtUser.email]=mtUser;saveAuth();
+  alert("Password updated!");document.getElementById("stPw").value="";
+}
+function switchAcct(em){if(mtUsers[em]){mtUser=mtUsers[em];saveAuth();saveV5();closeSheet("settingsSheet");render()}}
+function openChannel(){
+  let sh=document.getElementById("chanSheet");
+  if(!sh){sh=document.createElement("div");sh.id="chanSheet";sh.className="sheet";document.body.appendChild(sh)}
+  const u=mtUser||{name:"MyTube",handle:"@mytube",bio:"Welcome to my channel",avatar:""};
+  const mine=allVideos().filter(v=>v.cat==="\u0915\u0938\u094d\u091f\u092e");
+  sh.innerHTML='<div class="sheet-hdr"><b style="font-size:17px">'+esc(u.name)+'</b><button class="chip" onclick="closeSheet(\'chanSheet\')">Close</button></div>'
+    +'<div class="chan-banner"></div>'
+    +'<div class="yt-prof" style="padding:0 0 10px"><div class="yt-av">'+(u.avatar?'<img src="'+esc(u.avatar)+'">':esc((u.name||"M")[0].toUpperCase()))+'</div>'
+    +'<div><div style="font-size:20px;font-weight:800">'+esc(u.name)+'</div><div style="font-size:12.5px;color:#aaa">'+esc(u.handle||"@mytube")+' | '+mine.length+' videos</div><div style="font-size:12.5px;color:#ccc;margin-top:3px">'+esc(u.bio||"")+'</div></div></div>'
+    +'<div class="yt-btns" style="padding:0 0 14px"><button class="yt-btn-w" onclick="closeSheet(\'chanSheet\');openSettings()">Edit Channel</button><button class="yt-btn-d" onclick="closeSheet(\'chanSheet\');setTab(\'add\')">+ Upload Video</button></div>'
+    +'<div class="section-h">Your Videos</div><div class="feed">'+(mine.length?mine.map(cardHTML).join(""):'<div class="empty">Abhi koi apna video upload nahi kiya.</div>')+'</div>';
+  sh.classList.add("open");
+}
+function renderYouV5(list){
+  const hist=historyList.map(id=>allVideos().find(x=>x.id===id)).filter(Boolean);
+  const mine=allVideos().filter(v=>v.cat==="\u0915\u0938\u094d\u091f\u092e");
+  const topBar='<div class="yt-top"><button class="acct-pill" onclick="openSettings()">Accounts \u25BE</button><button class="icon-btn" onclick="openSettings()" style="font-size:20px">\u2699\uFE0F</button></div>';
+  let head='';
+  if(mtUser){
+    const av=mtUser.avatar?'<img src="'+esc(mtUser.avatar)+'">':esc((mtUser.name||"U")[0].toUpperCase());
+    head='<div class="yt-prof"><div class="yt-av" onclick="openSettings()">'+av+'</div>'
+      +'<div style="min-width:0"><div style="font-size:21px;font-weight:800">'+esc(mtUser.name)+'</div><div style="font-size:12.5px;color:#aaa">'+esc(mtUser.handle||mtUser.email)+'</div></div></div>'
+      +'<div class="yt-btns"><button class="yt-btn-w" onclick="openChannel()">View Channel</button><button class="yt-btn-d" onclick="openSettings()">Edit & Settings</button></div>';
+  }else{
+    head='<div class="auth-box"><div style="font-size:18px;font-weight:800">MyTube Account</div>'
+      +'<div class="auth-tabs"><button class="chip '+(authMode==='login'?'active':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="chip '+(authMode==='signup'?'active':'')+'" onclick="setAuthMode(\'signup\')">Sign Up</button></div>'
+      +(authMode==='signup'?'<input id="auName" placeholder="Channel / Your Name">':'')
+      +'<input id="auEmail" type="email" placeholder="Email address">'
+      +'<div class="pw-wrap"><input id="auPass" type="password" placeholder="Password (min 4)"><button class="pw-eye" type="button" onclick="togglePw(\'auPass\',this)">\u{1F441}</button></div>'
+      +'<div id="authMsg" class="auth-msg"></div>'
+      +'<button class="btn-main" onclick="mtDoAuth()">'+(authMode==='signup'?'Create Account':'Login')+'</button>'
+      +'<div class="note">Pehle <b>Sign Up</b> se naya account banayein (real Gmail password mat dalein).</div></div>';
+  }
+  const histRow=hist.length?'<div class="sec-row"><span>History</span><span style="color:#aaa">\u203A</span></div><div class="h-scroll">'+hist.map(v=>'<div class="h-card" onclick="openPlayer(\''+esc(v.id)+'\')"><div class="h-thumb"><video src="'+esc(v.url.startsWith("blob:")?v.url:v.url+"#t=1")+'" preload="metadata" muted playsinline></video></div><div class="h-ttl">'+esc(v.title)+'</div></div>').join("")+'</div>':'';
+  const lib='<div class="sec-row"><span>Library</span></div>'
+    +'<div class="lib-row" onclick="youSub=\'saved\';render()"><div class="lib-box white">\u{1F552}</div><div class="lib-meta"><b>Watch Later / Saved</b><span>'+saved.length+' videos</span></div></div>'
+    +'<div class="lib-row" onclick="youSub=\'liked\';render()"><div class="lib-box">\u{1F44D}</div><div class="lib-meta"><b>Liked Videos</b><span>'+liked.length+' videos</span></div></div>'
+    +'<div class="lib-row" onclick="openChannel()"><div class="lib-box">\u25B6\uFE0F</div><div class="lib-meta"><b>Your Videos</b><span>'+mine.length+' uploaded</span></div></div>';
+  const pills='<div class="you-tabs"><button class="chip '+(youSub==='saved'?'active':'')+'" onclick="youSub=\'saved\';render()">Saved</button><button class="chip '+(youSub==='liked'?'active':'')+'" onclick="youSub=\'liked\';render()">Liked</button><button class="chip '+(youSub==='hist'?'active':'')+'" onclick="youSub=\'hist\';render()">History</button></div>';
+  return topBar+head+histRow+lib+pills+'<div class="feed">'+(list.length?list.map(cardHTML).join(""):'<div class="empty">No videos here yet.</div>')+'</div>';
+}
+function toggleSub(){if(!current)return;const ch=current.channel||"MyTube";const i=mtSubs.indexOf(ch);if(i>-1)mtSubs.splice(i,1);else mtSubs.push(ch);saveV5();updateSocial()}
+function addCmt(){if(!current)return;const el=document.getElementById("cmtIn");const txt=el?el.value.trim():"";if(!txt)return;const a=mtCmts[current.id]||(mtCmts[current.id]=[]);a.unshift({who:mtUser?mtUser.name:"Guest",txt});el.value="";saveV5();updateSocial()}
+function updateSocial(){
+  if(!current)return;let sb=document.getElementById("subBtn");
+  if(!sb){const sub=document.getElementById("pSub");if(sub){sub.style.display="flex";sub.style.alignItems="center";sub.insertAdjacentHTML("beforeend",'<button id="subBtn" class="sub-btn" onclick="toggleSub()">Subscribe</button>')}sb=document.getElementById("subBtn")}
+  if(sb){const on=mtSubs.includes(current.channel||"MyTube");sb.classList.toggle("on",on);sb.textContent=on?"Subscribed":"Subscribe"}
+  let cb=document.getElementById("cmtBox");
+  if(!cb){const sh=document.querySelector("#playerShell .section-h");if(sh){sh.insertAdjacentHTML("beforebegin",'<div id="cmtBox" class="cmt-box"></div>');cb=document.getElementById("cmtBox")}}
+  if(cb){const a=mtCmts[current.id]||[];cb.innerHTML='<b>Comments ('+a.length+')</b><div class="cmt-row"><input id="cmtIn" placeholder="Comment likhen..."><button class="chip active" onclick="addCmt()">Send</button></div>'+a.map(c=>'<div class="cmt-item"><b>'+esc(c.who)+'</b><div>'+esc(c.txt)+'</div></div>').join("")}
+}
+renderYouHTML=renderYouV5;
+const _opV5=openPlayer;openPlayer=function(id){_opV5(id);updateSocial()};
+const _stV5=setTab;setTab=function(t){_stV5(t);document.getElementById("mainHdr").style.display=(t==="shorts"||t==="you")?"none":"flex"};
+saveV5();
+
 </script>
 </body>
 </html>
